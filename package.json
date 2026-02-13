@@ -1,0 +1,38 @@
+{
+  "name": "matnrb-boilerplate",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "lint": "turbo lint",
+    "run:web": "pnpm --filter web run dev",
+    "typecheck": "pnpm --filter web typecheck",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "test:unit": "pnpm --filter web test",
+    "test:unit:watch": "pnpm --filter web test",
+    "test:unit:coverage": "pnpm --filter web test -- --coverage",
+    "test:e2e": "pnpm test:e2e:ui && pnpm --filter web test:e2e:full",
+    "test:e2e:ui": "pnpm --filter web test:e2e:ui",
+    "db:start": "cd packages/db && supabase start",
+    "db:reset": "cd packages/db && supabase db reset",
+    "db:types": "cd packages/db && supabase gen types typescript --local --schema public > src/types.ts",
+    "db:setup": "pnpm db:start && pnpm db:reset && pnpm db:types",
+    "db:migrate": "cd packages/db && supabase migration new",
+    "db:stop": "cd packages/db && supabase stop",
+    "inngest": "pnpm dlx inngest-cli@latest dev"
+  },
+  "devDependencies": {
+    "@workspace/eslint-config": "workspace:*",
+    "@workspace/typescript-config": "workspace:*",
+    "prettier": "^3.8.1",
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "turbo": "^2.8.1",
+    "typescript": "5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "packageManager": "pnpm@10.4.1",
+  "engines": {
+    "node": ">=20"
+  }
+}

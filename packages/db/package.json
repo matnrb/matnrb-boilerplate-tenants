@@ -1,0 +1,37 @@
+{
+  "name": "@workspace/db",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src",
+    "supabase"
+  ],
+  "scripts": {
+    "db:start": "supabase start",
+    "db:reset": "supabase db reset",
+    "db:types": "supabase gen types typescript --local --schema public > packages/db/src/types.ts",
+    "db:setup": "pnpm db:start && pnpm db:reset && pnpm db:types",
+    "db:stop": "supabase stop"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "require": "./src/index.ts",
+      "types": "./src/index.ts"
+    }
+  },
+  "peerDependencies": {
+    "@supabase/supabase-js": "^2.74.0",
+    "@supabase/ssr": "^0.7.0",
+    "next": "16.1.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "@types/node": "^20.14.10",
+    "@supabase/supabase-js": "^2.74.0",
+    "@supabase/ssr": "^0.7.0"
+  }
+}
